@@ -1,0 +1,552 @@
+﻿<!doctype html>
+<html lang="en" class="dark-theme">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		
+		<link rel="icon" href="assets/images/AzTools-1.png" type="image/png">
+		<link href="assets/css/bootstrap.min-1.css" rel="stylesheet">
+		<link href="assets/css/app-1.css" rel="stylesheet">
+		<link href="assets/css/icons-1.css" rel="stylesheet">
+		<link rel="stylesheet" href="assets/css/dark-theme-1.css">
+		<link href='boxicons%402.1.4/css/boxicons.min.css' rel='stylesheet'>
+		<link href="css2-1?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+		<title>Вход — Swag Admins</title>
+		<style>
+			body { 
+				background: #191A1B; 
+				min-height: 100vh; 
+				margin: 0; 
+				font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+			}
+			.login-container {
+				min-height: 100vh;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 20px;
+			}
+			.login-card {
+				background: #181a20;
+				border-radius: 15px;
+				padding: 40px;
+				box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+				max-width: 400px;
+				width: 100%;
+				text-align: center;
+			}
+			.logo-section {
+				margin-bottom: 30px;
+			}
+			.logo-icon {
+				width: 200px;
+				height: 60px;
+				margin: 0 auto 20px;
+				display: block;
+				filter: none !important;
+			}
+			.logo-text {
+				color: #fff;
+				font-size: 28px;
+				font-weight: 700;
+				margin: 0;
+				letter-spacing: 1px;
+			}
+			.login-form {
+				text-align: left;
+			}
+			.form-group {
+				margin-bottom: 20px;
+			}
+			.form-label {
+				color: #fff;
+				font-weight: 500;
+				margin-bottom: 8px;
+				display: block;
+				font-size: 14px;
+			}
+			.form-control {
+				width: 100%;
+				padding: 12px 16px;
+				border-radius: 8px;
+				border: 1px solid #333;
+				background: #23242a;
+				color: #fff;
+				font-size: 15px;
+				transition: all 0.3s ease;
+			}
+			.form-control:focus {
+				outline: none;
+				border-color: #2787f5;
+				box-shadow: 0 0 0 3px rgba(39, 135, 245, 0.1);
+			}
+			.btn-primary {
+				width: 100%;
+				padding: 12px;
+				border: none;
+				border-radius: 8px;
+				background: #2787f5;
+				color: #fff;
+				font-weight: 600;
+				font-size: 16px;
+				cursor: pointer;
+				transition: background 0.3s ease;
+				margin-bottom: 15px;
+			}
+			.btn-primary:hover {
+				background: #1966b3;
+			}
+			.btn-secondary {
+				width: 100%;
+				padding: 12px;
+				border: none;
+				border-radius: 8px;
+				background: #23242a;
+				color: #fff;
+				font-weight: 600;
+				font-size: 16px;
+				cursor: pointer;
+				transition: background 0.3s ease;
+				margin-bottom: 20px;
+			}
+			.btn-secondary:hover {
+				background: #2a2d35;
+			}
+			.bottom-links {
+				text-align: center;
+				color: #888;
+				font-size: 14px;
+			}
+			.bottom-links a {
+				color: #2787f5;
+				text-decoration: none;
+				margin: 0 8px;
+				cursor: pointer;
+				transition: color 0.3s ease;
+			}
+			.bottom-links a:hover {
+				color: #1966b3;
+			}
+			.error {
+				color: #e74c3c;
+				margin-bottom: 20px;
+				text-align: center;
+				padding: 12px;
+				background: rgba(231, 76, 60, 0.1);
+				border-radius: 8px;
+				border: 1px solid rgba(231, 76, 60, 0.2);
+			}
+			.auth-error {
+				display: flex;
+				align-items: center;
+				background: #ef233c;
+				color: #fff;
+				border-radius: 8px;
+				padding: 16px 18px;
+				margin-bottom: 20px;
+				font-size: 16px;
+				font-weight: 500;
+				position: relative;
+			}
+			.auth-error-icon {
+				font-size: 22px;
+				background: rgba(255, 255, 255, 0.2);
+				border-radius: 50%;
+				width: 32px;
+				height: 32px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin-right: 16px;
+			}
+			.auth-error-text {
+				flex: 1;
+			}
+			.auth-error-close {
+				position: absolute;
+				right: 18px;
+				top: 12px;
+				font-size: 28px;
+				color: rgba(255, 255, 255, 0.8);
+				cursor: pointer;
+				transition: color 0.2s;
+				background: none;
+				border: none;
+				padding: 0;
+				margin: 0;
+			}
+			.auth-error-close:hover {
+				color: #fff;
+			}
+			.modal-bg {
+				display: none;
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100vw;
+				height: 100vh;
+				background: rgba(0, 0, 0, 0.85);
+				backdrop-filter: blur(8px);
+				z-index: 1000;
+				align-items: center;
+				justify-content: center;
+				animation: fadeIn 0.3s ease;
+			}
+			.modal {
+				background: linear-gradient(145deg, #1a1b1f, #23242a);
+				border-radius: 20px;
+				padding: 0;
+				min-width: 400px;
+				max-width: 600px;
+				width: 85vw;
+				color: #fff;
+				max-height: 80vh;
+				position: relative;
+				box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+				display: flex;
+				flex-direction: column;
+				border: 1px solid rgba(255, 255, 255, 0.1);
+				animation: slideIn 0.3s ease;
+			}
+			.modal-header {
+				padding: 20px 24px 16px 24px;
+				font-size: 20px;
+				font-weight: 700;
+				border-radius: 20px 20px 0 0;
+				background: linear-gradient(145deg, #23242a, #1a1b1f);
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+				position: relative;
+			}
+			.modal-header::after {
+				content: '';
+				position: absolute;
+				bottom: 0;
+				left: 32px;
+				right: 32px;
+				height: 1px;
+				background: linear-gradient(90deg, transparent, rgba(39, 135, 245, 0.3), transparent);
+			}
+			.modal-header .close-x {
+				position: static;
+				font-size: 32px;
+				color: #888;
+				cursor: pointer;
+				background: none;
+				border: none;
+				padding: 8px;
+				margin: 0;
+				border-radius: 50%;
+				transition: all 0.3s ease;
+				width: 40px;
+				height: 40px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.modal-header .close-x:hover {
+				background: rgba(255, 255, 255, 0.1);
+				color: #fff;
+				transform: rotate(90deg);
+			}
+			.modal-content {
+				flex: 1;
+				padding: 16px 24px 24px 24px;
+				max-height: 55vh;
+				overflow-y: auto;
+				scrollbar-width: thin;
+				scrollbar-color: rgba(39, 135, 245, 0.3) transparent;
+			}
+			.modal-content::-webkit-scrollbar {
+				width: 6px;
+			}
+			.modal-content::-webkit-scrollbar-track {
+				background: transparent;
+			}
+			.modal-content::-webkit-scrollbar-thumb {
+				background: rgba(39, 135, 245, 0.3);
+				border-radius: 3px;
+			}
+			.modal-content::-webkit-scrollbar-thumb:hover {
+				background: rgba(39, 135, 245, 0.5);
+			}
+			.modal-content pre {
+				font-size: 14px;
+				line-height: 1.6;
+				color: #e0e0e0;
+				font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+				white-space: pre-wrap;
+				background: none;
+				border: none;
+				margin: 0;
+				padding: 0;
+			}
+			.modal-footer {
+				padding: 16px 24px 20px 24px;
+				text-align: center;
+				border-top: 1px solid rgba(255, 255, 255, 0.1);
+				background: linear-gradient(145deg, #1a1b1f, #23242a);
+				border-radius: 0 0 20px 20px;
+			}
+			.modal-footer button {
+				background: linear-gradient(145deg, #2787f5, #1966b3);
+				color: #fff;
+				border: none;
+				border-radius: 10px;
+				padding: 12px 28px;
+				font-size: 15px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(39, 135, 245, 0.3);
+				min-width: 100px;
+			}
+			.modal-footer button:hover {
+				background: linear-gradient(145deg, #1966b3, #2787f5);
+				transform: translateY(-2px);
+				box-shadow: 0 6px 20px rgba(39, 135, 245, 0.4);
+			}
+			@keyframes fadeIn {
+				from { opacity: 0; }
+				to { opacity: 1; }
+			}
+			@keyframes slideIn {
+				from { 
+					opacity: 0;
+					transform: translateY(-20px) scale(0.95);
+				}
+				to { 
+					opacity: 1;
+					transform: translateY(0) scale(1);
+				}
+			}
+			@media (max-width: 768px) {
+				.login-card {
+					padding: 30px 20px;
+				}
+				.modal {
+					min-width: 92vw;
+					max-width: 92vw;
+					margin: 8px;
+					border-radius: 15px;
+					max-height: 85vh;
+				}
+				.modal-header {
+					padding: 16px 20px 12px 20px;
+					font-size: 18px;
+					border-radius: 15px 15px 0 0;
+				}
+				.modal-content {
+					padding: 12px 20px 20px 20px;
+					max-height: 50vh;
+				}
+				.modal-content pre {
+					font-size: 13px;
+					line-height: 1.5;
+				}
+				.modal-footer {
+					padding: 12px 20px 16px 20px;
+					border-radius: 0 0 15px 15px;
+				}
+				.modal-footer button {
+					padding: 10px 20px;
+					font-size: 14px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="login-container">
+			<div class="login-card">
+				<div class="logo-section">
+					<img src="assets/images/adminslogo-1.png" class="logo-icon" alt="Logo">
+				</div>
+				
+								
+				<form class="login-form" method="POST">
+					<div class="form-group">
+						<label for="nick_name" class="form-label">Nick_Name</label>
+						<input type="text" id="nick_name" name="nick_name" class="form-control" required="" maxlength="32">
+					</div>
+					<div class="form-group">
+						<label for="password" class="form-label">Пароль</label>
+						<input type="password" id="password" name="password" class="form-control" required="" minlength="6">
+					</div>
+					<button type="submit" class="btn-primary">Войти</button>
+				</form>
+				
+				<button class="btn-secondary" onclick="window.location.href='register.html'">Зарегистрироваться</button>
+				
+				<div class="bottom-links">
+					<a onclick="openModal('privacy-modal')">Политика конфиденциальности</a>|
+					<a onclick="openModal('agreement-modal')">Пользовательское соглашение</a>
+				</div>
+			</div>
+		</div>
+		
+		<audio id="bell-audio" src="../assets/sounds/meow.mp3" preload="auto"></audio>
+		
+		<div class="modal-bg" id="privacy-modal" style="display:none;">
+			<div class="modal">
+				<div class="modal-header">
+					Политика конфиденциальности
+					<span class="close-x" onclick="closeModal('privacy-modal')">&times;</span>
+				</div>
+				<div class="modal-content">
+					<pre style="white-space: pre-wrap; background: none; border: none; margin: 0; padding: 0; font-family: inherit;">
+Политика конфиденциальности персональных данных
+Настоящая Политика конфиденциальности персональных данных (далее – Политика конфиденциальности) действует в отношении всей информации, которую сайт Swag Admins, (далее – Сайт) расположенный на доменном имени swagtools.ru (а также его субдоменах), может получить о Пользователе во время использования сайта swagtools.ru (а также его субдоменов), его программ и его продуктов.
+
+Определение терминов
+В настоящей Политике конфиденциальности используются следующие термины:
+«Администрация сайта» (далее – Администрация) – уполномоченные сотрудники на управление сайтом Swag Admins, которые организуют и (или) осуществляют обработку персональных данных, а также определяет цели обработки персональных данных, состав персональных данных, подлежащих обработке, действия (операции), совершаемые с персональными данными.
+«Персональные данные» - любая информация, относящаяся к прямо или косвенно определенному, или определяемому физическому лицу (субъекту персональных данных).
+«Обработка персональных данных» - любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.
+«Конфиденциальность персональных данных» - обязательное для соблюдения Оператором или иным получившим доступ к персональным данным лицом требование не допускать их распространения без согласия субъекта персональных данных или наличия иного законного основания.
+«Сайт Swag Admins» - это совокупность связанных между собой веб-страниц, размещенных в сети Интернет по уникальному адресу (URL): swagtools.ru, а также его субдоменах.
+«Субдомены» - это страницы или совокупность страниц, расположенные на доменах третьего уровня, принадлежащие сайту Swag Admins, а также другие временные страницы, внизу который указана контактная информация Администрации
+«Пользователь сайта Swag Admins» (далее Пользователь) – лицо, имеющее доступ к сайту Swag Admins, посредством сети Интернет и использующее информацию, материалы и продукты сайта Swag Tools.
+«IP-адрес» - уникальный сетевой адрес узла в компьютерной сети, через который Пользователь получает доступ на Сайт.
+
+Какую информацию о Вас мы собираем
+Типы данных, которые мы собираем и обрабатываем включают в себя следующее:
+- Ваше реальное имя или никнейм на сайте.
+- Ваш IP-адрес.
+- Ваш возраст
+
+Мы собираем некоторую или всю эту информацию в следующих случаях:
+- Вы регистрируетесь как участник на этом сайте.
+- Вы просматриваете этот сайт.
+- Вы заполняете поля в своём профиле.
+
+Как используется Ваша личная информация
+Мы можем использовать Вашу личную информацию в следующих целях:
+- Для того, чтобы сделать Вас зарегистрированным участником нашего сайта, чтобы Вы могли добавлять на него контент.
+- Ваш IP-адрес записывается при выполнении определённых действий на нашем сайте. Он никогда не отображается публично.
+- Другие варианты использования Вашей личной информации
+
+В ходе Вашего использования нашего сайта мы можем собирать информацию, не связанную с личными сведениями о Вас. Эти данные могут содержать техническую информацию о браузере или типе устройства, которые Вы используете. Эта информация будет использоваться исключительно для целей аналитики и отслеживания количества посетителей нашего сайта..
+
+Права
+Вы имеете право получить доступ к личным данным, которые у нас имеются о Вас, или получить их копию. Для этого свяжитесь с нами. Если Вы считаете, что информация, которую мы о Вас имеем является неполной или неточной, то Вы можете попросить нас дополнить или исправить эту информацию. Вы также имеете право запросить удаление Ваших личных данных. Пожалуйста, свяжитесь с нами, если Вы хотите, чтобы мы удалили Ваши личные данные.
+
+Принятие политики
+Дальнейшее использование нашего сайта означает Ваше полное согласие с этой политикой. Если Вы не согласны с нашей политикой, то пожалуйста, не используйте данный сайт.
+
+Изменения в политике
+Мы можем вносить изменения в данную политику в любое время. Вам может быть предложено ознакомиться и повторно принять информацию в этой политике, если она изменится в будущем.
+					</pre>
+				</div>
+				<div class="modal-footer">
+					<button onclick="closeModal('privacy-modal')">Закрыть</button>
+				</div>
+			</div>
+		</div>
+		
+		<div class="modal-bg" id="agreement-modal" style="display:none;">
+			<div class="modal">
+				<div class="modal-header">
+					Пользовательское соглашение
+					<span class="close-x" onclick="closeModal('agreement-modal')">&times;</span>
+				</div>
+				<div class="modal-content">
+					<pre style="white-space: pre-wrap; background: none; border: none; margin: 0; padding: 0; font-family: inherit;">
+Настоящее Пользовательское Соглашение (Далее Соглашение) регулирует отношения между владельцем swagtools.ru (далее Swag Admins или Администрация) с одной стороны и пользователем сайта с другой. Сайт Swag Admins не является средством массовой информации.
+
+Используя сайт, Вы соглашаетесь с условиями данного соглашения.
+Если Вы не согласны с условиями данного соглашения, не используйте сайт Swag Admins!
+
+Предмет соглашения
+Администрация предоставляет пользователю право на размещение на сайте следующей информации:
+
+Предмет соглашения
+Администрация предоставляет пользователю право на размещение на сайте следующей информации:
+- Текстовой информации
+- Ссылок на материалы, размещенные на других сайтах
+
+Права и обязанности сторон
+Пользователь имеет право:
+- осуществлять поиск информации на сайте
+- получать информацию на сайте
+- создавать информацию для сайта
+- распространять информацию на сайте
+- изменять рейтинг пользователей
+- копировать информацию на другие сайты с указанием источника
+- использовать информацию сайта в личных некоммерческих целях
+
+Администрация имеет право:
+- по своему усмотрению и необходимости создавать, изменять, отменять правила
+- ограничивать доступ к любой информации на сайте
+- создавать, изменять, удалять информацию
+- удалять учетные записи
+- отказывать в регистрации без объяснения причин
+
+Пользователь обязуется:
+- не распространять информацию, которая направлена на пропаганду войны, разжигание национальной, расовой или религиозной ненависти и вражды, а также иной информации, за распространение которой предусмотрена уголовная или административная ответственность
+- не нарушать работоспособность сайта
+- не совершать действия, направленные на введение других Пользователей в заблуждение
+- не передавать в пользование свою учетную запись и/или логин и пароль своей учетной записи третьим лицам
+
+Администрация обязуется:
+- поддерживать работоспособность сайта за исключением случаев, когда это невозможно по независящим от Администрации причинам.
+
+Ответственность сторон
+- администрация не несёт ответственность за несовпадение ожидаемых Пользователем и реально полученных услуг
+- администрация не несет никакой ответственности за услуги, предоставляемые третьими лицами
+- в случае возникновения форс-мажорной ситуации (боевые действия, чрезвычайное положение, стихийное бедствие и т. д.) Администрация не гарантирует сохранность информации, размещённой Пользователем, а также бесперебойную работу информационного ресурса
+
+Условия действия Соглашения
+Данное Соглашение вступает в силу при любом использовании данного сайта.
+Соглашение перестает действовать при появлении его новой версии.
+Администрация оставляет за собой право в одностороннем порядке изменять данное соглашение по своему усмотрению.
+Администрация не оповещает пользователей об изменении в Соглашении.
+					</pre>
+				</div>
+				<div class="modal-footer">
+					<button onclick="closeModal('agreement-modal')">Закрыть</button>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			function openModal(id) { 
+				const modal = document.getElementById(id);
+				modal.style.display = 'flex';
+				modal.style.opacity = '0';
+				setTimeout(() => {
+					modal.style.opacity = '1';
+				}, 10);
+			}
+			function closeModal(id) { 
+				const modal = document.getElementById(id);
+				modal.style.opacity = '0';
+				setTimeout(() => {
+					modal.style.display = 'none';
+				}, 300);
+			}
+			
+			document.addEventListener('DOMContentLoaded', function() {
+				const modals = document.querySelectorAll('.modal-bg');
+				modals.forEach(modal => {
+					modal.addEventListener('click', function(e) {
+						if (e.target === modal) {
+							const modalId = modal.id;
+							closeModal(modalId);
+						}
+					});
+				});
+				
+				document.addEventListener('keydown', function(e) {
+					if (e.key === 'Escape') {
+						const openModal = document.querySelector('.modal-bg[style*="flex"]');
+						if (openModal) {
+							closeModal(openModal.id);
+						}
+					}
+				});
+			});
+		</script>
+	</body>
+</html>

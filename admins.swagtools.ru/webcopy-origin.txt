@@ -1,0 +1,54 @@
+Uri: https://admins.swagtools.ru/assets/css/app.css
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\assets\css\app-3.css
+Content Type: text/css
+
+Uri: https://admins.swagtools.ru/assets/css/bootstrap.min.css
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\assets\css\bootstrap.min-3.css
+Content Type: text/css
+
+Uri: https://admins.swagtools.ru/assets/css/dark-theme.css
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\assets\css\dark-theme-3.css
+Content Type: text/css
+
+Uri: https://admins.swagtools.ru/assets/css/icons.css
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\assets\css\icons-3.css
+Content Type: text/css
+
+Uri: https://admins.swagtools.ru/assets/images/adminslogo.png
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\assets\images\adminslogo-3.png
+Content Type: image/png
+
+Uri: https://admins.swagtools.ru/assets/images/AzTools.png
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\assets\images\AzTools-3.png
+Content Type: image/png
+
+Uri: https://admins.swagtools.ru/login
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\login-1.html
+Content Type: text/html
+
+Uri: https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\css2-3
+Content Type: text/css
+
+Uri: https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\s\inter\v19\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg-3.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\s\inter\v19\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg-3.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\s\inter\v19\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg-3.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\s\inter\v19\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg-3.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZg.ttf
+File Name: C:\Downloaded Web Sites\admins.swagtools.ru\s\inter\v19\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfMZg-3.ttf
+Content Type: font/ttf
+
+tf
+
